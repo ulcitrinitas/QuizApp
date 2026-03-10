@@ -42,8 +42,8 @@ const List<Pergunta> perguntas = [
 class PaginaQuiz extends StatefulWidget {
   const PaginaQuiz({super.key});
 
-  //@override
-  //State<StatefulWidget> createState() => _PaginaQuizState();
+  @override
+  State<StatefulWidget> createState() => _PaginaQuizState();
 }
 
 class _PaginaQuizState extends State<PaginaQuiz> {
@@ -75,11 +75,11 @@ class _PaginaQuizState extends State<PaginaQuiz> {
     else {
       Navigator.push(
         context, 
-        MaterialPageRoute(builder: (_) -> PaginaResultado(
+        MaterialPageRoute(builder: (_) => PaginaResultado(
           pontuacao: pontuacao,
           total: perguntas.length,
           reiniciar: reiniciarQuiz
-        )))
+        )));
     }
   }
 
@@ -158,11 +158,61 @@ class _PaginaQuizState extends State<PaginaQuiz> {
                 );
             }, 
             )
-            )
+            ),
+            const SizedBox(height: 8),
+            FilledButton.tonal(
+              onPressed: respondeu? proximaPergunta: null, 
+              child: Text(indice < perguntas.length - 1? "Próxima": "Finalizar")
+              )
         ],
       )
-    ));   
+    )
+    );   
 
   }
 
 }
+
+class PaginaResultado extends StatelessWidget {
+  
+  final int pontuacao;
+  final int total;
+  final VoidCallback reiniciar;
+
+  const PaginaResultado({
+    super.key,
+    required this.pontuacao,
+    required this.total,
+    required this.reiniciar
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    
+    final percentual = (pontuacao / total) * 100;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text("Resultado")),
+      body: Center(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Você Acertou $pontuacao de $total"),
+              Text("Aproveitamento: ${percentual.toStringAsFixed(2)}%"),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: reiniciar, 
+                child: const Text("Refazer Quiz")
+                )
+            ],
+          ),
+        ),
+      )
+    );
+
+  }
+
+}
+
+
