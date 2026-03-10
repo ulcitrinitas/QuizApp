@@ -1,3 +1,3 @@
 # projeto_quiz
 
-A new Flutter project.
+A Flutter Quiz App
