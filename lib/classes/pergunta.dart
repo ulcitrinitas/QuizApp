@@ -37,3 +37,26 @@ const List<Pergunta> perguntas = [
   ),
 ];
 
+class PaginaQuiz extends StatefulWidget {
+  const PaginaQuiz({super.key});
+
+  //@override
+  //State<StatefulWidget> createState() => _PaginaQuizState();
+}
+
+class _PaginaQuizState extends State<PaginaQuiz> {
+  int indice = 0;
+  int pontuacao = 0;
+  int? selecionada;
+  bool respondeu = false;
+
+  void selecionarAlternativa(int i) {
+    if (this.respondeu) return;
+
+    setState(() {
+      selecionada = i;
+      respondeu = true;
+      if (i == perguntas[indice].correta) pontuacao++;
+    });
+  }
+}
