@@ -142,8 +142,23 @@ class _PaginaQuizState extends State<PaginaQuiz> {
                 : null
               );
 
+              return FilledButton(
+                style: estilo,
+                onPressed: () => selecionarAlternativa(i),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      child: Text(String.fromCharCode(65 + i)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(pergunta.alternativas[i])),
+                    if(incone != null) incone,
+                  ],
+                ),
+                );
             }, 
-            ))
+            )
+            )
         ],
       )
     ));   
