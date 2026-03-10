@@ -15,7 +15,7 @@ class QuizApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: appTitle,
-      theme: ThemeData(useMaterial3: true, colorScheme: color1),
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: color1),
       home: const PaginaQuiz(),
     );
   }
