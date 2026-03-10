@@ -115,9 +115,35 @@ class _PaginaQuizState extends State<PaginaQuiz> {
           ),
           const SizedBox(height: 16),
           Card(
-            child: Padding(padding: const EdgeInsets.all(16), child: Text(pergunta.enunciado),)
-            
-          )
+            child: Padding(
+              padding: const EdgeInsets.all(16), 
+              child: Text(pergunta.enunciado),
+              )
+          ),
+          const SizedBox(height: 16),
+          Expanded(child: ListView.separated(
+            separatorBuilder: (_,_) => const SizedBox(height: 12,), 
+            itemCount: pergunta.alternativas.length,
+            itemBuilder: (context, i){
+              final estaSelecionada = selecionada == i;
+              final correta = i == pergunta.correta;
+              final mostrarFeedback = respondeu;
+
+              Icon? incone;
+              
+              if(mostrarFeedback){
+                if(correta) incone = const Icon(Icons.check_circle)
+                else if(estaSelecionada) incone = const Icon(Icons.cancel);
+              }
+
+              final estilo = FilledButton.styleFrom(
+                backgroundColor: mostrarFeedback && estaSelecionada? 
+                (correta? Colors.green: Colors.red)
+                : null
+              );
+
+            }, 
+            ))
         ],
       )
     ));   
