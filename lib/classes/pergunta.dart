@@ -101,8 +101,26 @@ class _PaginaQuizState extends State<PaginaQuiz> {
     final pergunta = perguntas[indice];
 
     return Scaffold(
-      appBar: AppBar(title: Text(appTitle),),
-    )
+      appBar: AppBar(title: Text(appTitle)),
+      body: Padding(padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+                    Text("Pergunta ${indice + 1} / ${perguntas.length}"),
+          Text("Pontos: ${pontuacao}")
+            ],
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(padding: const EdgeInsets.all(16), child: Text(pergunta.enunciado),)
+            
+          )
+        ],
+      )
+    ));   
 
   }
 
