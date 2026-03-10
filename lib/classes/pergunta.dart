@@ -51,7 +51,7 @@ class _PaginaQuizState extends State<PaginaQuiz> {
   bool respondeu = false;
 
   void selecionarAlternativa(int i) {
-    if (this.respondeu) return;
+    if (respondeu) return;
 
     setState(() {
       selecionada = i;
@@ -59,4 +59,38 @@ class _PaginaQuizState extends State<PaginaQuiz> {
       if (i == perguntas[indice].correta) pontuacao++;
     });
   }
+
+  void proximaPergunta() {
+    if (!respondeu) return;
+
+    if (indice < perguntas.length - 1) {
+      setState(() {
+        indice++;
+        selecionada = null;
+        respondeu = false;
+      });
+    }
+    else {
+      Navigator.push(
+        context, 
+        MaterialPageRoute(builder: (_) -> PaginaResultado(
+          pontuacao: pontuacao,
+          total: perguntas.length,
+          reiniciar: reiniciarQuiz
+        )))
+    }
+  }
+
+  
+    void reiniciarQuiz(){
+      setState(() {
+        indice = 0;
+        pontuacao = 0;
+        selecionada = null;
+        respondeu = false;
+      });
+
+      Navigator.pop(context);
+    }
+
 }
