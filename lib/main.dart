@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import "classes/pergunta.dart";
+import 'classes/globals.dart';
 
 void main() {
   runApp(const QuizApp());
@@ -13,8 +14,8 @@ class QuizApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Quiz Flutter - Aula 03",
-      theme: ThemeData(useMaterial3: true, colorScheme: Colors.indigo),
+      title: appTitle,
+      theme: ThemeData(useMaterial3: true, colorScheme: color1),
       home: const PaginaQuiz(),
     );
   }
