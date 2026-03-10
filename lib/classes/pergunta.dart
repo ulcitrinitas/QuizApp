@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'globals.dart';
+
 class Pergunta {
   final String enunciado;
   final List<String> alternativas;
@@ -92,5 +94,16 @@ class _PaginaQuizState extends State<PaginaQuiz> {
 
       Navigator.pop(context);
     }
+
+    @override
+  Widget build(BuildContext context) {
+    
+    final pergunta = perguntas[indice];
+
+    return Scaffold(
+      appBar: AppBar(title: Text(appTitle),),
+    )
+
+  }
 
 }
